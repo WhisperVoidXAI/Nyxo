@@ -183,7 +183,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Beyond Silence',
+                  AppConstants.appName,
                   style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                         color: AppColors.primaryLight,
                         fontWeight: FontWeight.w800,

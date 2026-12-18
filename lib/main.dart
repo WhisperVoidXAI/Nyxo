@@ -34,7 +34,7 @@ Future<void> main() async {
   if (Platform.isWindows) {
     await windowManager.ensureInitialized();
     const options = WindowOptions(
-      title: 'Beyond Silence',
+      title: AppConstants.appName,
       center: true,
       minimumSize: Size(900, 620),
     );
@@ -93,7 +93,7 @@ class SmartDiaryApp extends StatelessWidget {
           }
 
           return MaterialApp(
-            title: 'Beyond Silence',
+            title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
             restorationScopeId: 'app',
             theme: AppTheme.lightTheme,
@@ -672,7 +672,7 @@ class _DesktopDragBar extends StatelessWidget {
         color: const Color(0xFF0A0A0F),
         alignment: Alignment.center,
         child: const Text(
-          'Beyond Silence',
+          AppConstants.appName,
           style: TextStyle(
             color: Color(0xFFB8B8C7),
             fontSize: 11,

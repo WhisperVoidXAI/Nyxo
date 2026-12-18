@@ -4,7 +4,7 @@ class AppConstants {
   AppConstants._();
 
   // ─── App Info ─────────────────────────────────────────────────
-  static const String appName = 'Beyond Silence';
+  static const String appName = 'Nyxo';
   static const String appVersion = '1.0.0';
 
   // ─── Hive Boxes ───────────────────────────────────────────────

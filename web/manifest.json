@@ -1,11 +1,11 @@
 {
-    "name": "my_app",
-    "short_name": "my_app",
+    "name": "Nyxo",
+    "short_name": "Nyxo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Private AI notes, chat and tasks with an on-device language model.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

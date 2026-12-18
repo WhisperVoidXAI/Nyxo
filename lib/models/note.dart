@@ -227,13 +227,16 @@ class Note extends HiveObject {
     bool? isPinned,
     int? colorIndex,
     bool? isEncrypted,
+    DateTime? updatedAt,
   }) {
     return Note(
       id: id,
       title: title ?? this.title,
       content: content ?? this.content,
       createdAt: createdAt,
-      updatedAt: DateTime.now(),
+      // An edit counts as a modification unless the caller keeps the original time
+      // (e.g. when decrypting a stored note for display).
+      updatedAt: updatedAt ?? DateTime.now(),
       category: category ?? this.category,
       isFavorite: isFavorite ?? this.isFavorite,
       tags: tags ?? List.from(this.tags),

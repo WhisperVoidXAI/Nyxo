@@ -138,7 +138,7 @@ class _SplashScreenState extends State<SplashScreen>
       barrierDismissible: false,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Beyond Silence'),
+          title: const Text(AppConstants.appName),
           content: TextField(
             controller: pinCtrl,
             keyboardType: TextInputType.number,
@@ -440,7 +440,7 @@ class _SplashScreenState extends State<SplashScreen>
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
-          'Beyond Silence',
+          AppConstants.appName,
           style: Theme.of(context).textTheme.displayMedium?.copyWith(
                 color: AppColors.primaryLight,
                 fontWeight: FontWeight.w900,

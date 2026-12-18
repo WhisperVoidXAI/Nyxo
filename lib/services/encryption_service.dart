@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:encrypt/encrypt.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import '../core/constants.dart';
 
 class EncryptionService {
@@ -42,22 +43,28 @@ class EncryptionService {
         );
       }
 
-      final keyBytes = base64Decode(storedKey);
-      final paddedKey = Uint8List(32);
-      paddedKey.setRange(0, keyBytes.length.clamp(0, 32), keyBytes);
-
-      final ivBytes = paddedKey.sublist(0, 16);
-
-      _encrypter = Encrypter(AES(
-        Key(paddedKey),
-        mode: AESMode.cbc,
-        padding: 'PKCS7',
-      ));
-      _iv = IV(ivBytes);
-      _isInitialized = true;
+      _useKey(base64Decode(storedKey));
     } catch (e) {
       _isInitialized = false;
     }
+  }
+
+  /// Sets up AES-256-CBC with [keyBytes] without touching secure storage (for tests).
+  @visibleForTesting
+  void initializeWithKey(List<int> keyBytes) => _useKey(keyBytes);
+
+  void _useKey(List<int> keyBytes) {
+    final paddedKey = Uint8List(32);
+    paddedKey.setRange(0, keyBytes.length.clamp(0, 32), keyBytes);
+    _encrypter = Encrypter(AES(
+      Key(paddedKey),
+      mode: AESMode.cbc,
+      padding: 'PKCS7',
+    ));
+    // Legacy fixed IV, kept only so `decrypt` can read data written by older versions.
+    // New data is written with `encryptSecure`, which uses a random IV per value.
+    _iv = IV(paddedKey.sublist(0, 16));
+    _isInitialized = true;
   }
 
   // ─── Encrypt / Decrypt (Basic) ────────────────────────────────

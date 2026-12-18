@@ -270,8 +270,9 @@ class DatabaseService {
   Note _encryptNote(Note note) {
     if (!_encryption.isInitialized) return note;
     return note.copyWith(
-      title: _encryption.encrypt(note.title),
-      content: _encryption.encrypt(note.content),
+      // Random IV per value; decryptSecure still reads notes saved in the older fixed-IV format.
+      title: _encryption.encryptSecure(note.title),
+      content: _encryption.encryptSecure(note.content),
     );
   }
 
@@ -279,13 +280,14 @@ class DatabaseService {
     return note.copyWith(
       title: _tryDecrypt(note.title),
       content: _tryDecrypt(note.content),
+      updatedAt: note.updatedAt, // reading a note must not mark it as modified
     );
   }
 
   String _tryDecrypt(String text) {
     if (!_encryption.isInitialized) return text;
     try {
-      return _encryption.decrypt(text);
+      return _encryption.decryptSecure(text);
     } catch (_) {
       return text;
     }

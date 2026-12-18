@@ -18,7 +18,7 @@ class AppLocalizations {
 
   final Map<String, Map<String, String>> _localizedValues = {
     // ─── App Identity ────────────────────────────────────────────
-    'appName': {'ar': 'Beyond Silence', 'en': 'Beyond Silence'},
+    'appName': {'ar': 'Nyxo', 'en': 'Nyxo'},
     'appTagline': {'ar': 'فكّر. دوّن. تذكّر.', 'en': 'Think. Write. Remember.'},
     'appTaglineSub': {
       'ar': 'مساعدك الذكي الخاص — يعمل بلا إنترنت',
@@ -176,7 +176,7 @@ class AppLocalizations {
       'en': 'AES-256 encryption to protect your data'
     },
     'about': {'ar': 'حول التطبيق', 'en': 'About'},
-    'aboutApp': {'ar': 'حول Beyond Silence', 'en': 'About Beyond Silence'},
+    'aboutApp': {'ar': 'حول Nyxo', 'en': 'About Nyxo'},
     'version': {'ar': 'الإصدار', 'en': 'Version'},
     'developer': {'ar': 'المطور', 'en': 'Developer'},
     'privacyPolicy': {'ar': 'سياسة الخصوصية', 'en': 'Privacy Policy'},

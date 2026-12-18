@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.my_app"
+    namespace = "com.whispervoidxai.nyxo"
     compileSdk = 36
 
     ndkVersion = flutter.ndkVersion
@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.my_app"
+        applicationId = "com.whispervoidxai.nyxo"
         minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode

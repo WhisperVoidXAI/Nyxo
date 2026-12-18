@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "Beyond Silence" "\0"
+            VALUE "CompanyName", "WhisperVoidXAI" "\0"
+            VALUE "FileDescription", "Nyxo" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "Beyond Silence" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
+            VALUE "InternalName", "Nyxo" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 WhisperVoidXAI. All rights reserved." "\0"
             VALUE "OriginalFilename", "BeyondSilence.exe" "\0"
-            VALUE "ProductName", "Beyond Silence" "\0"
+            VALUE "ProductName", "Nyxo" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
